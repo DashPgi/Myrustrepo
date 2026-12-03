@@ -3,3 +3,20 @@
 ## Extentions
 Rust-analyzer
 Better comments
+
+## Cargo
+is a rust's build system and package manager **( Like pip for python )**
+
+Cargo | pip
+--- | --
+cargo add | pip install
+cargo run | pip file.py
+
+#### Create New default package  
+```
+cargo new foldername
+```
+#### Build Exe file
+```
+cargo build
+```
