@@ -1,5 +1,7 @@
 fn main() {
     println!("Hello, world!");
     let x =5 ;
-    println!("x is {x}")
+    let y : i32 = 6;
+    println!("x is {x}");
+    println!("y is {y} and y type is {y:?}");
 }
