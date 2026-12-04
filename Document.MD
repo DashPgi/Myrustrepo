@@ -22,6 +22,9 @@ cargo build
 ```
 
 # Variables 
+```
+let name : type = value
+```
 ### Variable types
 Type | Size | Code 
 ---|---|---
@@ -42,5 +45,6 @@ String | --- | String
 String  | --- | &str
 
 ### Different between strings 
-String = Ownership
-&str = Reference / Slice 
+String = Ownership (string)
+
+&str = Reference / Slice (String literal)
