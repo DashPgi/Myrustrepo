@@ -29,9 +29,14 @@ Int | 8bit | i8
 Int | 16bit | i16
 Int | 32bit | i32
 Int | 64bit | i64
-Int | ... | 
+Int | ... 
 unInt | 8bit | u8
 unInt | 16bit | u16 
 unInt | 32 bit | u32
-unInt | ... | 
- 
+unInt | ... 
+Float | 32bit | f32
+Float | 64bit | f64
+Bool | --- | bool
+Char | 4Byte | char
+String | --- | String
+String  | --- | &str
