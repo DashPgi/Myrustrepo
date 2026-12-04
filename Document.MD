@@ -40,3 +40,7 @@ Bool | --- | bool
 Char | 4Byte | char
 String | --- | String
 String  | --- | &str
+
+### Different between strings 
+String = Ownership
+&str = Reference / Slice 
