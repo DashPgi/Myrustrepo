@@ -58,4 +58,14 @@ if ( let str = "test")
     == let str = &str = "test"
 }
 ```
+### Type aliases
+allows you to create a new name for an existing data type using the type keyword.
+```
+type name = keyword;
+```
 
+### Type Suffix
+
+```
+let name = value_type;
+```

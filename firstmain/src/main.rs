@@ -1,7 +1,24 @@
 fn main() {
+    
+    // Print Hello World
     println!("Hello, world!");
+
+    // Variables
     let x = 5 ;
     let str : &str = "salam";
     println!("x is {x}");
+    println!("{}" , x);
     println!("str is {str}");
+
+    // Type Aliases
+    type int64 = i64;
+    let y : int64 = 6;
+    println!("y is {y}");
+
+
+    // Type Suffix
+    let z : i64 = 6i64;
+    // or
+    let z2 : i64 = 6_i64;
+    println!("z is {z} and z2 is {z2}");
 }
