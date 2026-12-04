@@ -46,5 +46,16 @@ String  | --- | &str
 
 ### Different between strings 
 String = Ownership (string)
-
+```
+let str : string = string::from("test")
+```
 &str = Reference / Slice (String literal)
+```
+let str = &str = "test"
+-------
+if ( let str = "test")
+{
+    == let str = &str = "test"
+}
+```
+
