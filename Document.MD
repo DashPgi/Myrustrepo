@@ -1,5 +1,5 @@
 ### [Rust Playground ( Online Compiler )](https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=e8f41c82b3474d3f3c8b57bc0e72ecc4)
-
+### [Rust Documentation](https://doc.rust-lang.org/stable/book/ch03-01-variables-and-mutability.html)
 ## Extentions
 Rust-analyzer
 Better comments
@@ -20,3 +20,18 @@ cargo new foldername
 ```
 cargo build
 ```
+
+# Variables 
+### Variable types
+Type | Size | Code 
+---|---|---
+Int | 8bit | i8
+Int | 16bit | i16
+Int | 32bit | i32
+Int | 64bit | i64
+Int | ... | 
+unInt | 8bit | u8
+unInt | 16bit | u16 
+unInt | 32 bit | u32
+unInt | ... | 
+ 
