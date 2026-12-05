@@ -88,3 +88,5 @@ Static variables           |SCREAMING_SNAKE_CASE
 Constant variables        |	SCREAMING_SNAKE_CASE                                
 Type parameters           |	concise CamelCase, usually single uppercase letter: T 
 Lifetimes                  |	short, lowercase: 'a 
+
+### Mutability

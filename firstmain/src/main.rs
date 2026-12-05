@@ -21,4 +21,8 @@ fn main() {
     // or
     let z2 : i64 = 6_i64;
     println!("z is {z} and z2 is {z2}");
+
+
+    // Mutability
+    let ab : i64 = 10;
 }
