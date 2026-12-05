@@ -1,3 +1,5 @@
+const PI : f64 = 3.14;
+
 fn main() {
     
     // Print Hello World
@@ -35,4 +37,10 @@ fn main() {
         println!("c is {c}");
     }
     // println!("c is {c}"); // error: value borrowed after move
+
+    // Constant
+    const MAX_POINTS : u32 = 100_000;
+    println!("MAX_POINTS is {MAX_POINTS}");
+
+
 }

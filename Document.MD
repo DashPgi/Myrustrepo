@@ -102,3 +102,10 @@ a = 10
 let mut a = 5
 a = 10
 ```
+
+## Constant
+
+```
+const name : type = value 
+```
+*You cannot assign a value to a const without specifying its type*
