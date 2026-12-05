@@ -24,5 +24,7 @@ fn main() {
 
 
     // Mutability
-    let ab : i64 = 10;
+    let mut ab : i64 = 10;
+    ab = 20;
+    println!("ab is {ab}"); 
 }
