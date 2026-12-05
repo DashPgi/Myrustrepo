@@ -90,3 +90,15 @@ Type parameters           |	concise CamelCase, usually single uppercase letter: 
 Lifetimes                  |	short, lowercase: 'a 
 
 ### Mutability
+In rust variables by default are **immutable**.
+```
+// you can't use like this
+
+let a = 5
+a = 10
+
+// instead 
+
+let mut a = 5
+a = 10
+```
