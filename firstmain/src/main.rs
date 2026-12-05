@@ -27,4 +27,12 @@ fn main() {
     let mut ab : i64 = 10;
     ab = 20;
     println!("ab is {ab}"); 
+
+
+    // Scope
+    {
+        let c = 30;
+        println!("c is {c}");
+    }
+    // println!("c is {c}"); // error: value borrowed after move
 }
