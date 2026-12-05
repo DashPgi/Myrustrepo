@@ -109,3 +109,16 @@ a = 10
 const name : type = value 
 ```
 *You cannot assign a value to a const without specifying its type*
+
+## Shadowing 
+Shadowing means a new let with the same name hides the old binding. You can change the value or even the type
+```
+let x : i32 = 5
+let x : i64 = 1100
+```
+
+##### Mutability va Shadowing : 
+mutability | Shadowing
+-- | --
+Can change var_value | Can change var value
+Can't change var_type | Can change var_type 
