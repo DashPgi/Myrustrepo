@@ -53,6 +53,9 @@ fn main() {
     read_line => read a line from the standard input
     println! => print a line to the standard output
     */
+
+    // lib.cat.fun() in python => lib :: cat :: fun()
+    
     std :: io :: stdin().read_line(&mut input)
     println!("You entered: {input}");
 
