@@ -124,3 +124,10 @@ Can change var_value | Can change var_value
 Can't change var_type | Can change var_type 
 
 # I/O
+
+```
+let mut name : String = String.new() 
+// Cause we don't know the value
+
+
+```
