@@ -132,3 +132,7 @@ Input and Output in Rust :
     std :: io :: stdin().read_line(&mut input)
     println!("You entered: {input}");
 ```
+
+***&mut input** : Means The reference is mutable*
+
+***mut input** : Means The Variable is mutable*
