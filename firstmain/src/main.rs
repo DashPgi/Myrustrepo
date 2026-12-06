@@ -56,6 +56,8 @@ fn main() {
     // lib.cat.fun() in python => lib :: cat :: fun()
     std :: io :: stdin().read_line(&mut input)
     println!("You entered: {input}");
+
+    let fix_input = input.split(" "); // ignore the space and newline characters
     // For convert Strings to another var's type
     let input_number : i32 = input
     .trim() // Remove the whitespace and newline characters
