@@ -124,10 +124,11 @@ Can change var_value | Can change var_value
 Can't change var_type | Can change var_type 
 
 # I/O
-
+Input and Output in Rust :
 ```
-let mut name : String = String.new() 
-// Cause we don't know the value
+    let mut name : String = String.new() 
+    // Cause we don't know the value
 
-
+    std :: io :: stdin().read_line(&mut input)
+    println!("You entered: {input}");
 ```
