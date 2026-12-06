@@ -138,3 +138,7 @@ Input and Output in Rust :
 ***mut input** : Means The Variable is mutable*
 
 ### Convert Strings to another var's type
+```
+    let mut number : i32 = input.trim().parse().except("error")
+    println!("You entered: {input_number}"); 
+```
