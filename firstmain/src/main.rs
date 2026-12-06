@@ -43,4 +43,18 @@ fn main() {
     println!("MAX_POINTS is {MAX_POINTS}");
 
 
+    // I/O
+    println!("Enter your name: ");
+    let input : string = String::new();
+    /* 
+    std => standard library
+    io => input/output
+    stdin => standard input
+    read_line => read a line from the standard input
+    println! => print a line to the standard output
+    */
+    std :: io :: stdin().read_line(&mut input).expect("Failed to read line");
+    println!("You entered: {input}");
+
+
 }
