@@ -136,3 +136,5 @@ Input and Output in Rust :
 ***&mut input** : Means The reference is mutable*
 
 ***mut input** : Means The Variable is mutable*
+
+### Convert Strings to another var's type

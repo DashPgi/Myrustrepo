@@ -53,11 +53,13 @@ fn main() {
     read_line => read a line from the standard input
     println! => print a line to the standard output
     */
-
     // lib.cat.fun() in python => lib :: cat :: fun()
-    
     std :: io :: stdin().read_line(&mut input)
     println!("You entered: {input}");
-
-
+    // For convert Strings to another var's type
+    let input_number : i32 = input
+    .trim() // Remove the whitespace and newline characters
+    .parse() // Convert the string to the another var's type
+    .expect("Please type a number!"); // If the conversion fails, the program will panic
+    println!("You entered: {input_number}"); // Print the number
 }
