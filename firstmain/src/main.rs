@@ -45,7 +45,7 @@ fn main() {
 
     // I/O
     println!("Enter your name: ");
-    let input : string = String::new();
+    let mut input : string = String::new();
     /* 
     std => standard library
     io => input/output
@@ -53,7 +53,7 @@ fn main() {
     read_line => read a line from the standard input
     println! => print a line to the standard output
     */
-    std :: io :: stdin().read_line(&mut input).expect("Failed to read line");
+    std :: io :: stdin().read_line(&mut input)
     println!("You entered: {input}");
 
 
