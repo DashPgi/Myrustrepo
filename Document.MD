@@ -192,8 +192,8 @@ a < b
 
 ### Logical 
 ```
-// And 
-
+// And => &
+// Or => |
 ```
 # Functions
 ```
