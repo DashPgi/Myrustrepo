@@ -1,12 +1,12 @@
 fn main(){
-    mut let inputa : String = String::new();
-    mut let inputb : String = String::new();
+    let mut inputa : String = String::new();
+    let mut inputb : String = String::new();
 
-    std :: io :: stdin.read_line(&mut inputa);
-    std :: io :: stdin.read_line(&mut inputb);
+    std :: io :: stdin().read_line(&mut inputa);
+    std :: io :: stdin().read_line(&mut inputb);
 
-    mut let a : i32 = inputa.trim().parse().expect("error");
-    mut let b : i32 = inputb.trim().parse().expect("error");
+    let  mut a : i32 = inputa.trim().parse().expect("error");
+    let  mut b : i32 = inputb.trim().parse().expect("error");
 
     // Arithmetic 
     let add = a + b;
@@ -14,5 +14,5 @@ fn main(){
     let multiplication = a*b;
     let division = a/b;
 
-
+    println!("{} {} {} {}",add,subtraction,multiplication,division)
 }
