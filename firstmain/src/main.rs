@@ -1,6 +1,13 @@
 fn main(){
-    second(24,'h')
+    mut let inputa : String = String::new();
+    mut let inputb : String = String::new();
+
+    std :: io :: stdin.read_line(&mut inputa);
+    std :: io :: stdin.read_line(&mut inputb);
+
+    mut let a : i32 = inputa.trim().parse().expect("error");
+    mut let b : i32 = inputb.trim().parse().expect("error");
+
+
+    
 }
-fn second(mut value : i32, mut time : char){
-    println!("time : {value}{time}");
-} 

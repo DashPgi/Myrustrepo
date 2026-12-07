@@ -143,6 +143,11 @@ Input and Output in Rust :
     println!("You entered: {input_number}"); 
 ```
 
+# Operators
+
+```
+
+```
 
 # Functions
 ```
@@ -168,5 +173,10 @@ fn second(){
 
 ### multi parameters
 ```
-
+fn main(){
+    second(24,'h')
+}
+fn second(mut value : i32, mut time : char){
+    println!("time : {value}{time}");
+} 
 ```
