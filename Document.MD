@@ -165,3 +165,8 @@ fn second(){
     println!("second function call it")
 }
 ```
+
+### multi parameters
+```
+
+```
