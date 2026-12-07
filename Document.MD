@@ -194,6 +194,7 @@ a < b
 ```
 // And => &
 // Or => |
+// Xor => ^
 ```
 # Functions
 ```

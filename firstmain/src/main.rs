@@ -8,6 +8,11 @@ fn main(){
     mut let a : i32 = inputa.trim().parse().expect("error");
     mut let b : i32 = inputb.trim().parse().expect("error");
 
+    // Arithmetic 
+    let add = a + b;
+    let subtraction = a - b;
+    let multiplication = a*b;
+    let division = a/b;
 
-    
+
 }
