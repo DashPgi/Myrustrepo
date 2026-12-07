@@ -145,10 +145,56 @@ Input and Output in Rust :
 
 # Operators
 
-```
+### Arithmetic 
 
 ```
+// add
+a + b 
 
+// Subtraction
+a - b  
+
+// Multiplication
+a * b
+
+// Division
+a / b
+```
+
+
+### Assignment 
+
+```
+// AddAssign
+a += b
+
+// SubAssign
+a -= b  
+
+// MulAssign
+a *= b
+
+// DivAssign
+a /=  b
+```
+### Relational 
+```
+// Eql
+a == b
+a != b
+
+// PartialOrd
+a <= b 
+a >= b  
+a > b
+a < b
+```
+
+### Logical 
+```
+// And 
+
+```
 # Functions
 ```
 fn namefunction(param){
