@@ -142,3 +142,22 @@ Input and Output in Rust :
     let mut number : i32 = input.trim().parse().except("error")
     println!("You entered: {input_number}"); 
 ```
+
+
+# Functions
+```
+fn namefunction(param){
+    condition
+}
+```
+how to call another functions?
+```
+// main function 
+fn main(){
+    println!("hello World");
+}
+
+fn second(){
+    println!("second function call it")
+}
+```
