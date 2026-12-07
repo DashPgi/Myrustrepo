@@ -13,8 +13,8 @@ fn main() {
     println!("str is {str}");
 
     // Type Aliases
-    type int64 = i64;
-    let y : int64 = 6;
+    type Int64 = i64;
+    let y : Int64 = 6;
     println!("y is {y}");
 
 
@@ -27,8 +27,9 @@ fn main() {
 
     // Mutability
     let mut ab : i64 = 10;
+    println!("ab is {ab}");
     ab = 20;
-    println!("ab is {ab}"); 
+    println!("ab is now {ab}"); 
 
 
     // Scope
@@ -36,11 +37,12 @@ fn main() {
         let c = 30;
         println!("c is {c}");
     }
-    // println!("c is {c}"); // error: value borrowed after move
+    // println!("c is {c}"); // error: cannot find value `c` in this scope
 
     // Constant
     const MAX_POINTS : u32 = 100_000;
     println!("MAX_POINTS is {MAX_POINTS}");
+    println!("PI is {PI}");
 
 
     // I/O
@@ -54,16 +56,18 @@ fn main() {
     println! => print a line to the standard output
     */
     // lib.cat.fun() in python => lib :: cat :: fun()
-    std :: io :: stdin().read_line(&mut input).expect("Failed to read line");
+    std::io::stdin().read_line(&mut input).expect("Failed to read line");
     println!("You entered: {input}");
 
-    let fix_input = input.split(" "); // ignore the space and newline characters
-    // For convert Strings to another var's type
-    let input_number : i32 = input
-    .trim() // Remove the whitespace and newline characters
-    .parse() // Convert the string to the another var's type
-    .expect("Please type a number!"); // If the conversion fails, the program will panic
-    println!("You entered: {input_number}"); // Print the number
+    println!("Enter a number: ");
+    let mut number_input : String = String::new();
+    std::io::stdin().read_line(&mut number_input).expect("Failed to read line");
+    // Convert the string to a number. trim() removes whitespace and the newline.
+    let input_number : i32 = number_input
+    .trim()
+    .parse()
+    .expect("Please type a number!");
+    println!("You entered: {input_number}");
 
     second();
 }
