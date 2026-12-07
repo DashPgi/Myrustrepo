@@ -157,6 +157,7 @@ fn main(){
     println!("hello World");
 }
 
+// second function
 fn second(){
     println!("second function call it")
 }
