@@ -45,7 +45,7 @@ fn main() {
 
     // I/O
     println!("Enter your name: ");
-    let mut input : string = String::new();
+    let mut input : String = String::new();
     /* 
     std => standard library
     io => input/output
@@ -54,7 +54,7 @@ fn main() {
     println! => print a line to the standard output
     */
     // lib.cat.fun() in python => lib :: cat :: fun()
-    std :: io :: stdin().read_line(&mut input)
+    std :: io :: stdin().read_line(&mut input).expect("Failed to read line");
     println!("You entered: {input}");
 
     let fix_input = input.split(" "); // ignore the space and newline characters
