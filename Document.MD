@@ -155,6 +155,9 @@ how to call another functions?
 // main function 
 fn main(){
     println!("hello World");
+
+    // call another functions
+    second();
 }
 
 // second function

@@ -64,4 +64,10 @@ fn main() {
     .parse() // Convert the string to the another var's type
     .expect("Please type a number!"); // If the conversion fails, the program will panic
     println!("You entered: {input_number}"); // Print the number
+
+    second();
+}
+
+fn second(){
+    println!("second function call it");
 }
