@@ -10,7 +10,7 @@ fn main(){
 
     // Arithmetic 
     let add = a + b;
-    let subtraction = a - b;
+    let subtraction = a - b; 
     let multiplication = a*b;
     let division = a/b;
 
