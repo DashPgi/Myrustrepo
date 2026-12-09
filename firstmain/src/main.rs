@@ -7,7 +7,7 @@ fn main()
         loop{
             println!("3");
             break 'first_loop
+            }
         }
     }
-}
 }
