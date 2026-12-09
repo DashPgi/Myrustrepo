@@ -15,6 +15,11 @@ fn main()
     }
     */
 
-    let lop = loop {x += n; if x <= 1000 {break;}}
-    println!("{}", lop)
+    let lop = loop {
+        x += n;
+        if x > 1000 {
+            break x;
+        }
+    };
+    println!("{}", lop);
 }
