@@ -247,3 +247,21 @@ or
 let flag = true;
 let number = if flag {statement} else {statement}
 ```
+
+### loop Expressions 
+#### Loop
+- *Non-conditional*
+- infinitloop
+
+```
+loop {
+    statement
+}
+```
+#### While
+- Gate-conditional
+```
+while cond {
+    statement
+}
+```
