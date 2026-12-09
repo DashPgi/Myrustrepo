@@ -265,7 +265,11 @@ while cond {
     statement
 }
 ```
-
+### loop_labels
+**We can give names to loops**
+```
+`first_loop : loop {}
+```
 ### For
 - Step-conditional
 - Iterator
