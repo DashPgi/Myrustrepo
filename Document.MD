@@ -227,3 +227,23 @@ fn second(mut value : i32, mut time : char){
     println!("time : {value}{time}");
 } 
 ```
+
+# Controlflow
+
+### if Expressions
+```
+if condition {
+    statement;
+}
+else if condition {
+    statement;
+}
+else{
+    statement;
+}
+```
+or
+```
+let flag = true;
+let number = if flag {5} else {6}
+```
