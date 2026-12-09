@@ -265,3 +265,32 @@ while cond {
     statement
 }
 ```
+
+### For
+- Step-conditional
+- Iterator
+```
+// limit with specific number
+for i in 1..5{ 
+    // 1..=5
+     println!("{i}");
+}
+----------------
+
+// use index of array
+let number = [1,2,3,4,5];
+for i in number{
+     println!("{i}");
+} 
+----------------
+// use value of array
+for i in number.iter(){
+     println!("{i}");
+}
+----------------
+// change value of array
+for i in number.iter_mut(){
+    number += 5;
+}
+println!("{}",number)
+```

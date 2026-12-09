@@ -115,19 +115,43 @@ fn main(){
 }
 
 /* 
------------- Another part 
+------------ Controlflow 
 */
 
 fn main(){
-  let x = 10;
-  if x > 10 {
-    println!("x = 100");
-  }else if x < 10{
-    println!("x = 0");
+  let y = 10;
+  if y > 10 {
+    println!("y = 100");
+  }else if y < 10{
+    println!("y = 0");
   }else{
-    println!("x = 10");
+    println!("y = 10");
   }
 
   let flag = true;
   let number = if flag {println!("hi")} else {println!("bye")};
+
+  let n = 10;
+  let mut x = 0;
+  /*
+  loop {
+      x += n;
+      println!("{}",x);
+  }
+  */
+  /*
+  while x != 2000 {
+      x += n;
+      println!("{}",x);
+  }
+  */
+
+  let lop = loop {
+      x += n;
+      if x > 1000 {
+          break x;
+      }
+  };
+  println!("{}", lop);
+
 }
