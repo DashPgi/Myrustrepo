@@ -8,4 +8,7 @@ fn main()
     }else{
       println!("x = 10");
     }
+
+    let flag = true;
+    let number = if flag {println!("hi")} else {println!("bye")};
 }
