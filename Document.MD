@@ -245,5 +245,5 @@ else{
 or
 ```
 let flag = true;
-let number = if flag {5} else {6}
+let number = if flag {statement} else {statement}
 ```
