@@ -4,5 +4,6 @@ fn main()
 
     let (x,y) = tup;
 
-    println!("here is x = {x}, y = {y}")
+    let first_element = tup.1;
+    println!("here is x = {x}, y = {y}, first_element = {first_element}");
 }
