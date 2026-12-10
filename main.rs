@@ -76,6 +76,7 @@ fn second(){
 ------------- Variables Types
 */
 fn main(){
+  // Arrays
   let myarray : [i32;3] = [0,1,2];
   let first_element = myarray[0];
 
@@ -84,6 +85,14 @@ fn main(){
 
   println!("{}",myarray[1]);
   println!("{}",first_element);
+
+  // Tuples
+  let tup : (i32,f64) = (2,10.2);
+
+  let (x,y) = tup;
+
+  let first_element = tup.1;
+  println!("here is x = {x}, y = {y}, first_element = {first_element}");
 }
 /*
 ------------- Another part

@@ -301,13 +301,18 @@ println!("{}",number)
 
 # Compound Variables
 ### Arrays
+- Repeatable
+- Same-types
 ```
     let MyArray : [type;length] = [value];
 ```
 
 ### Tuple 
+- Different-types
 ```
 let tup : (type,type,type) = (value,value,value);
 
 let (x,y,z) = type
 ```
+
+***Destructuring** = It involves unpacking its elements into separate variables*
