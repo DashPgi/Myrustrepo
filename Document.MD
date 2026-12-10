@@ -298,3 +298,9 @@ for i in number.iter_mut(){
 }
 println!("{}",number)
 ```
+
+# Compound Variables
+### Arrays
+```
+    let MyArray : [type;length] = [value];
+```
