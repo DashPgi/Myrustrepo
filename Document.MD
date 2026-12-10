@@ -304,3 +304,10 @@ println!("{}",number)
 ```
     let MyArray : [type;length] = [value];
 ```
+
+### Tuple 
+```
+let tup : (type,type,type) = (value,value,value);
+
+let (x,y,z) = type
+```
