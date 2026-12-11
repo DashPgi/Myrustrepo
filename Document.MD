@@ -1,5 +1,31 @@
 ### [Rust Playground ( Online Compiler )](https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=e8f41c82b3474d3f3c8b57bc0e72ecc4)
 ### [Rust Documentation](https://doc.rust-lang.org/stable/book/ch03-01-variables-and-mutability.html)
+
+# Why Rust?
+- For Performance
+- For Memory Efficiency
+- For Memory Safety
+
+**Programers Duties** : 
+- Memory leaks
+- Dangling Pointer
+- Use After Free
+- Buffer Overflow
+- Data Race
+
+## How rust can manage that?
+### Ownership
+### Borrowing 
+### Lifetimes 
+
+## And the end  : 
+Problem | Concepts | Rust
+-- | -- | --
+Memory Leaks | Failure to release memory | largely managed , but not entirely impossible.
+Dangling Pointers References to invalid memory are controlled by the Borrow Checker.
+Use-After-Free: Accessing memory after it has been freed is prevented in safe Rust code.
+Buffer Overflows: Out-of-bounds buffer access is checked during standard operations.
+Data Races: Inconsistent concurrent access is prevented in safe Rust code.
 ## Extentions
 Rust-analyzer
 Better comments
