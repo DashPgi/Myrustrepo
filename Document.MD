@@ -26,6 +26,8 @@ Dangling Pointers | References to invalid memory | are controlled by the Borrow 
 Use-After-Free | Accessing memory after it has been freed | is prevented in safe Rust code
 Buffer Overflows | Out-of-bounds buffer access | is checked during standard operations
 Data Races |  Inconsistent concurrent access |  is prevented in safe Rust code
+
+
 ## Extentions
 Rust-analyzer
 Better comments
