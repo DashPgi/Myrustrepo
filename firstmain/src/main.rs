@@ -1,8 +1,8 @@
 fn main(){
     let x : String = String::from("test"); // first owner
+    println!("{}",x);
 
     let x = second(x); // second owner
-    
     println!("{}",x); // third owner
 }
 fn second(mut x : String) -> String{
