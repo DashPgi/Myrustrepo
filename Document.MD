@@ -364,6 +364,6 @@ println!("{}",y); // 2
     let x = 2;
     println!("{}",x); // 2
 }
-
+// out of {}
 println!("{}",x); // invalid
 ```
