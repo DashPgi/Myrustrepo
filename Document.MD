@@ -351,6 +351,7 @@ let (x,y,z) = type
 - There can only be one owner at a time
 - When the owner goes out of scope, the value will be dropped
 
+### Owner and variables
 ```
 let x = 2;
 let y = x;
@@ -368,3 +369,5 @@ println!("{}",y); // 2
 println!("{}",x); // invalid
 ```
 ### Stack and Heap
+
+### Owner and variables
