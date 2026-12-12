@@ -344,3 +344,26 @@ let (x,y,z) = type
 ```
 
 ***Destructuring** = It involves unpacking its elements into separate variables*
+
+# Ownership
+### Rules: 
+- Each value in Rust has an owner
+- There can only be one owner at a time
+- When the owner goes out of scope, the value will be dropped
+
+```
+let x = 2;
+let y = x;
+
+println!("{}",x); // invalid
+println!("{}",y); // 2
+
+--------------
+
+{
+    let x = 2;
+    println!("{}",x); // 2
+}
+
+println!("{}",x); // invalid
+```
