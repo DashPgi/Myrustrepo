@@ -370,4 +370,16 @@ println!("{}",x); // invalid
 ```
 ### Stack and Heap
 
-### Owner and variables
+### Owner and Functions
+```
+fn main(){
+    let x : String = string::from("test"); // first owner
+
+    second(x); // second owner
+    
+    println!("{}",x); // third owner
+}
+fn second(x : String){
+    println!("{}",x);
+}
+```
