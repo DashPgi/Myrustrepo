@@ -367,3 +367,4 @@ println!("{}",y); // 2
 // out of {}
 println!("{}",x); // invalid
 ```
+### Stack and Heap
