@@ -216,3 +216,7 @@ fn second(mut x : String) -> String{
   println!("{}",x);
   x // return to main() or third owner
 }
+
+/*
+------- Borrowing and references
+*/
