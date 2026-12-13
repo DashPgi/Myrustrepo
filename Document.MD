@@ -396,3 +396,7 @@ let y = &x // == 12 but its reference and still x is value's owner
 - The original must be mutable
 - Only one active mutable reference
 - Reference must allows data to be modified
+- At any given time, you can have either one mutable reference or any number of immutable references
+
+### Dangling References
+*Our reference address must not be invalid*
