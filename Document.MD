@@ -396,7 +396,12 @@ let y = &x // == 12 but its reference and still x is value's owner
 ### Dereference
 **Sign : * Reference**
 ```
+    let mut x : String = String::from("hello");
+    let y =  &x;
 
+    let y = &mut x;
+    
+    *y = String::from("test");
 ```
 ### Mutable References
 - References are mutable
