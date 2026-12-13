@@ -390,3 +390,9 @@ fn second(x : String){
 let x = 12; // x is our value owner
 let y = &x // == 12 but its reference and still x is value's owner
 ```
+
+### Mutable References
+- References are mutable
+- The original must be mutable
+- Only one active mutable reference
+-
