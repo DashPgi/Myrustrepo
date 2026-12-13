@@ -1,12 +1,11 @@
 fn main(){
-    let x : String = String::from("hello");
-    let y = &x;
+    let mut x : String = String::from("hello");
+    let y =  &x;
 
-    println!!("{x}");
+    let y = &mut x;
+    
+    *y = String::from("test");
 
-    let r = *y;
-    r = String::from("test");
-
-    println!!("{r}");
-    println!!("{x}");
+    println!("{y}");
+    println!("{x}");
 }
