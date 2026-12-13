@@ -1,186 +1,201 @@
-### [Rust Playground ( Online Compiler )](https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=e8f41c82b3474d3f3c8b57bc0e72ecc4)
+### [Rust Playground (Online Compiler)](https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=e8f41c82b3474d3f3c8b57bc0e72ecc4)
 ### [Rust Documentation](https://doc.rust-lang.org/stable/book/ch03-01-variables-and-mutability.html)
 
 # Why Rust?
-- For Performance
-- For Memory Efficiency
-- For Memory Safety
+- For performance
+- For memory efficiency
+- For memory safety
 
-**Programers Duties** : 
+**Programmers' duties:**
 - Memory leaks
-- Dangling Pointer
-- Use After Free
-- Buffer Overflow
-- Data Race
+- Dangling pointers
+- Use after free
+- Buffer overflow
+- Data races
 
-## How rust can manage that?
+## How can Rust manage that?
 ### Ownership
-### Borrowing 
-### Lifetimes 
+### Borrowing
+### Lifetimes
 
-## And the end  : 
+## And at the end:
 Problem | Concepts | Rust
 -- | -- | --
-Memory Leaks | Failure to release memory | largely managed but not entirely impossible
-Dangling Pointers | References to invalid memory | are controlled by the Borrow Checker
-Use-After-Free | Accessing memory after it has been freed | is prevented in safe Rust code
-Buffer Overflows | Out-of-bounds buffer access | is checked during standard operations
-Data Races |  Inconsistent concurrent access |  is prevented in safe Rust code
+Memory leaks | Failure to release memory | largely managed, but not entirely impossible
+Dangling pointers | References to invalid memory | are controlled by the borrow checker
+Use-after-free | Accessing memory after it has been freed | is prevented in safe Rust code
+Buffer overflows | Out-of-bounds buffer access | is checked during standard operations
+Data races | Inconsistent concurrent access | is prevented in safe Rust code
 
-
-## Extentions
-Rust-analyzer
-Better comments
+## Extensions
+- Rust-analyzer
+- Better comments
 
 ## Cargo
-is a rust's build system and package manager **( Like pip for python )**
+Cargo is Rust's build system and package manager **(like pip for Python)**.
 
-Cargo | pip
---- | --
-cargo add | pip install
-cargo run | pip file.py
+Cargo | pip / Python
+--- | ---
+cargo add crate_name | pip install package
+cargo run | python file.py
+cargo build | build an executable
+cargo check | check the code without building a full executable
 
-#### Create New default package  
+#### Create a new default package
 ```
 cargo new foldername
 ```
-#### Build Exe file
+
+#### Build an executable file
 ```
 cargo build
 ```
 
-# Variables 
+#### Run the program
 ```
-let name : type = value
+cargo run
 ```
+
+# Variables
+```rust
+let name: Type = value;
+```
+An integer literal with no type defaults to `i32`. A float literal defaults to `f64`.
+
 ### Variable types
-Type | Size | Code 
----|---|---
-Int | 8bit | i8
-Int | 16bit | i16
-Int | 32bit | i32
-Int | 64bit | i64
-Int | ... 
-unInt | 8bit | u8
-unInt | 16bit | u16 
-unInt | 32 bit | u32
-unInt | ... 
-Float | 32bit | f32
-Float | 64bit | f64
-Bool | --- | bool
-Char | 4Byte | char
-String | --- | String
-String  | --- | &str
+Type | Size | Code | Typical use
+--- | --- | --- | ---
+Int | 8 bit | i8 | very small signed numbers
+Int | 16 bit | i16 | small signed numbers
+Int | 32 bit | i32 | default integer
+Int | 64 bit | i64 | large signed numbers
+Unsigned | 8 bit | u8 | bytes
+Unsigned | 16 bit | u16 | small counts
+Unsigned | 32 bit | u32 | counts and constants
+Unsigned | 64 bit | u64 | large counts
+Unsigned size | pointer size | usize | indexes and lengths (`array.len()`)
+Signed size | pointer size | isize | signed pointer-sized numbers; `usize` is the usual choice
+Float | 32 bit | f32 | smaller float
+Float | 64 bit | f64 | default float
+Bool | 1 byte | bool | `true` or `false`
+Char | 4 byte | char | one Unicode character, written `'a'`
+String | growable | String | owned text that can grow
+String slice | reference | &str | borrowed text, including `"literals"`
 
-### Different between strings 
-String = Ownership (string)
+### Difference between strings
+`String` = owned text
+```rust
+let owned: String = String::from("test");
 ```
-let str : string = string::from("test")
+
+`&str` = reference / slice. A string literal is already an `&str`.
+```rust
+let text: &str = "test";
+let text = "test"; // same type: &str
+
+let borrowed: &str = &owned;
 ```
-&str = Reference / Slice (String literal)
-```
-let str = &str = "test"
--------
-if ( let str = "test")
-{
-    == let str = &str = "test"
-}
-```
+
 ### Type aliases
-allows you to create a new name for an existing data type using the type keyword.
-```
-type name = keyword;
+Type aliases allow you to create a new name for an existing data type using the `type` keyword. The name uses CamelCase.
+```rust
+type Int64 = i64;
+
+let y: Int64 = 6;
 ```
 
-### Type Suffix
-
+### Type suffix
 ```
 let name = value_type;
 ```
 
-### Case Sensitive !!
-For  | Technic 
+### Case sensitive
+Item | Convention
 -- | --
-Item                     |  Convention  
-Crates	                 | snake_case (but prefer single word)                 
-Modules                   |	snake_case                                       
-Types	                    |  CamelCase                                            
-Traits                    |	CamelCase                                        
-Enum variants             |	CamelCase                                         
-Functions               |	snake_case                                         
-Methods                 | snake_case                                         
-General constructors    |	new or with_more_details     
- Conversion constructors    |	from_some_other_type
- Local variables         | snake_case   
-Static variables           |SCREAMING_SNAKE_CASE  
-Constant variables        |	SCREAMING_SNAKE_CASE                                
-Type parameters           |	concise CamelCase, usually single uppercase letter: T 
-Lifetimes                  |	short, lowercase: 'a 
+Crates | snake_case (but prefer a single word)
+Modules | snake_case
+Types | CamelCase
+Traits | CamelCase
+Enum variants | CamelCase
+Functions | snake_case
+Methods | snake_case
+General constructors | new or with_more_details
+Conversion constructors | from_some_other_type
+Local variables | snake_case
+Static variables | SCREAMING_SNAKE_CASE
+Constant variables | SCREAMING_SNAKE_CASE
+Type parameters | concise CamelCase, usually a single uppercase letter: T
+Lifetimes | short, lowercase: 'a
 
 ### Mutability
-In rust variables by default are **immutable**.
-```
-// you can't use like this
+In Rust, variables are **immutable** by default.
+```rust
+let a = 5;
+// a = 10; // error: cannot assign twice to immutable variable
 
 let a = 5
 a = 10
 
-// instead 
+// instead
 
 let mut a = 5
 a = 10
 ```
 
-## Constant
+## Constants
+```rust
+const MAX_POINTS: u32 = 100_000;
+```
+const name : type = value
+```
+*You cannot assign a value to a const without specifying its type.*
 
-```
-const name : type = value 
-```
-*You cannot assign a value to a const without specifying its type*
-
-## Shadowing 
-Shadowing means a new let with the same name hides the old binding. You can change the value or even the type
-```
-let x : i32 = 5
-let x : i64 = 1100
+## Shadowing
+Shadowing means a new `let` with the same name hides the old binding. You can change the value or even the type.
+```rust
+let x: i32 = 5;
+let x: i64 = 1100;
 ```
 
-#### Mutability va Shadowing : 
-mutability | Shadowing
+#### Mutability and shadowing
+Mutability | Shadowing
 -- | --
 Can change var_value | Can change var_value
-Can't change var_type | Can change var_type 
+Can't change var_type | Can change var_type
 
 # I/O
-Input and Output in Rust :
+Input and output in Rust:
 ```
-    let mut name : String = String.new() 
-    // Cause we don't know the value
+    let mut name : String = String.new()
+    // Because we don't know the value
 
     std :: io :: stdin().read_line(&mut input)
     println!("You entered: {input}");
 ```
 
-***&mut input** : Means The reference is mutable*
+***`&mut input`:** means the reference is mutable.*
 
-***mut input** : Means The Variable is mutable*
+***`mut input`:** means the variable is mutable.*
 
-### Convert Strings to another var's type
-```
-    let mut number : i32 = input.trim().parse().except("error")
-    println!("You entered: {input_number}"); 
+### Convert strings to another variable's type
+`read_line` keeps the newline, so `trim()` removes it before parsing.
+```rust
+let number: i32 = input
+    .trim()
+    .parse()
+    .expect("Please type a number!");
+println!("You entered: {number}");
 ```
 
 # Operators
 
-### Arithmetic 
-
+### Arithmetic
 ```
-// add
-a + b 
+// Add
+a + b
 
 // Subtraction
-a - b  
+a - b
 
 // Multiplication
 a * b
@@ -189,54 +204,63 @@ a * b
 a / b
 ```
 
-
-### Assignment 
-
+### Assignment
 ```
 // AddAssign
 a += b
 
 // SubAssign
-a -= b  
+a -= b
 
 // MulAssign
 a *= b
 
 // DivAssign
-a /=  b
+a /= b
 ```
-### Relational 
+
+### Relational
 ```
-// Eql
+// Eq
 a == b
 a != b
 
-// PartialOrd
-a <= b 
-a >= b  
-a > b
-a < b
+a < b;
+a > b;
+a <= b;
+a >= b;
 ```
 
-### Logical 
+### Logical
+These work on `bool`.
+```rust
+a && b; // and
+a || b; // or
+!a;     // not
 ```
-// And => &
-// Or => |
-// Xor => ^
+
+### Bitwise
+These work on integers, one bit at a time.
+```rust
+a & b; // and
+a | b; // or
+a ^ b; // xor
 ```
+
 # Functions
 ```
 fn namefunction(param){
     condition
 }
 ```
-how to call another functions?
+
+How do you call another function?
 ```
-// main function 
+// main function
 fn main(){
     println!("hello World");
 
-    // call another functions
+    // call another function
     second();
 }
 
@@ -246,19 +270,19 @@ fn second(){
 }
 ```
 
-### multi parameters
+### Multiple parameters
 ```
 fn main(){
     second(24,'h')
 }
 fn second(mut value : i32, mut time : char){
     println!("time : {value}{time}");
-} 
+}
 ```
 
-# Controlflow
+# Control flow
 
-### if Expressions
+### if expressions
 ```
 if condition {
     statement;
@@ -266,7 +290,7 @@ if condition {
 else if condition {
     statement;
 }
-else{
+else {
     statement;
 }
 ```
@@ -276,16 +300,17 @@ let flag = true;
 let number = if flag {statement} else {statement}
 ```
 
-### loop Expressions 
+### Loop expressions
 #### Loop
 - *Non-conditional*
-- infinitloop
+- Infinite loop, until `break`
 
 ```
 loop {
     statement
 }
 ```
+
 #### While
 - Gate-conditional
 ```
@@ -293,63 +318,67 @@ while cond {
     statement
 }
 ```
-### loop_labels
-**We can give names to loops**
+
+### Loop labels
+**We can give names to loops.**
 ```
-`first_loop : loop {}
+'first_loop: loop {}
 ```
+
 ### For
 - Step-conditional
 - Iterator
 ```
-// limit with specific number
-for i in 1..5{ 
+// limit with a specific number
+for i in 1..5{
     // 1..=5
      println!("{i}");
 }
-----------------
-
-// use index of array
+```
+```
+// use the index of an array
 let number = [1,2,3,4,5];
 for i in number{
      println!("{i}");
-} 
-----------------
-// use value of array
+}
+```
+```
+// use the value of an array
 for i in number.iter(){
      println!("{i}");
 }
-----------------
-// change value of array
+```
+```
+// change the value of an array
 for i in number.iter_mut(){
     number += 5;
 }
 println!("{}",number)
 ```
 
-# Compound Variables
+# Compound variables
 ### Arrays
 - Repeatable
-- Same-types
+- Same types
 ```
     let MyArray : [type;length] = [value];
 ```
 
-### Tuple 
-- Different-types
+### Tuple
+- Different types
 ```
 let tup : (type,type,type) = (value,value,value);
 
 let (x,y,z) = type
 ```
 
-***Destructuring** = It involves unpacking its elements into separate variables*
+***Destructuring** = unpacking its elements into separate variables.*
 
 # Ownership
-### Rules: 
-- Each value in Rust has an owner
-- There can only be one owner at a time
-- When the owner goes out of scope, the value will be dropped
+### Rules:
+- Each value in Rust has an owner.
+- There can only be one owner at a time.
+- When the owner goes out of scope, the value will be dropped.
 
 ### Owner and variables
 ```
@@ -368,47 +397,51 @@ println!("{}",y); // 2
 // out of {}
 println!("{}",x); // invalid
 ```
-### Stack and Heap
 
-### Owner and Functions
+### Stack and heap
+
+### Owner and functions
 ```
 fn main(){
     let x : String = string::from("test"); // first owner
 
     second(x); // second owner
-    
+
     println!("{}",x); // third owner
 }
 fn second(x : String){
     println!("{}",x);
 }
 ```
-# Borrowing 
-**Borrowing** in Rust allows you to access a value without taking ownership of it. It uses **references** (&) to let multiple parts of a program use data safely without transferring ownership or unnecessarily copying it
+
+# Borrowing
+**Borrowing** in Rust allows you to access a value without taking ownership of it. It uses **references** (`&`) to let multiple parts of a program use data safely without transferring ownership or unnecessarily copying it.
 
 ### Reference
-**Sign : &Variable**
+**Sign: `&Variable`**
 ```
 let x = 12; // x is our value owner
-let y = &x // == 12 but its reference and still x is value's owner
-// y is a referenced by x
+let y = &x // == 12, but it is a reference, and x is still the value's owner
+// y is a reference to x
 ```
+
 ### Dereference
-**Sign : * Reference**
+**Sign: `*reference`**
 ```
     let mut x : String = String::from("hello");
     let y =  &x;
 
     let y = &mut x;
-    
+
     *y = String::from("test");
 ```
-### Mutable References
-- References are mutable
-- The original must be mutable
-- Only one active mutable reference
-- Reference must allows data to be modified
-- At any given time, you can have either one mutable reference or any number of immutable references
 
-### Dangling References
-*Our reference address must not be invalid*
+### Mutable references
+- References are mutable.
+- The original must be mutable.
+- Only one active mutable reference.
+- The reference must allow data to be modified.
+- At any given time, you can have either one mutable reference or any number of immutable references.
+
+### Dangling references
+*A reference's address must not be invalid.*
