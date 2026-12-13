@@ -383,3 +383,10 @@ fn second(x : String){
     println!("{}",x);
 }
 ```
+# Borrowing 
+**Borrowing** in Rust allows you to access a value without taking ownership of it. It uses **references** (&) to let multiple parts of a program use data safely without transferring ownership or unnecessarily copying it
+
+```
+let x = 12; // x is our value owner
+let y = &x // == 12 but its reference and still x is value's owner
+```
