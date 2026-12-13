@@ -387,12 +387,17 @@ fn second(x : String){
 **Borrowing** in Rust allows you to access a value without taking ownership of it. It uses **references** (&) to let multiple parts of a program use data safely without transferring ownership or unnecessarily copying it
 
 ### Reference
+**Sign : &Variable**
 ```
 let x = 12; // x is our value owner
 let y = &x // == 12 but its reference and still x is value's owner
 // y is a referenced by x
 ```
+### Dereference
+**Sign : * Reference**
+```
 
+```
 ### Mutable References
 - References are mutable
 - The original must be mutable
