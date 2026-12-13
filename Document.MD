@@ -395,4 +395,4 @@ let y = &x // == 12 but its reference and still x is value's owner
 - References are mutable
 - The original must be mutable
 - Only one active mutable reference
--
+- Reference must allows data to be modified
