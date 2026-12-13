@@ -9,7 +9,8 @@ fn main(){
 
 
     let mut s = String::from("hello");
-
+    println!("{s}");
+    
     let r1 = &mut s;
     r1.push_str(" World");
     println!("{r1}");
