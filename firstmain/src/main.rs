@@ -1,11 +1,8 @@
 fn main(){
-    let mut x : i32 = 18;
-    let mut y : i32 = 23;
+    let x = std::io::stdin().read_line(&mut String);
+        let x = std::io::stdin().read_line(&mut String);
+    let message : String = String::from("hello World!");
+    let sliceMessage  = &message[x..n];
 
-    println!("x : {x} and y : {y}");
-    let temp = x; 
-    x = y;
-    y = temp;
-
-    println!("x : {x} and y : {y}");
+    println!("message : {message} and sliceMessage : {sliceMessage}");
 }

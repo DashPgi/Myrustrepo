@@ -445,3 +445,10 @@ let y = &x // == 12, but it is a reference, and x is still the value's owner
 
 ### Dangling references
 *A reference's address must not be invalid.*
+
+# Slice 
+
+```
+let message : String = String::from("hello World!");
+let sliceMessage : String = &String[0..n];
+```
