@@ -450,5 +450,5 @@ let y = &x // == 12, but it is a reference, and x is still the value's owner
 
 ```
 let message : String = String::from("hello World!");
-let sliceMessage : String = &String[0..n];
+let sliceMessage : String = &message[0..n];
 ```
