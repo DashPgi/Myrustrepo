@@ -12,5 +12,4 @@ fn swap(mut x:i32,y:i32){
     temp = x;
     x = y;
     y = temp;
-    x y 
 }
