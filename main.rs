@@ -241,7 +241,8 @@ fn main(){
 }
 
 // Struct and instance
-
+struct Color(i32,i32,i32);
+struct marker;
 struct Admin {
   name : String,
   email : String,
@@ -259,6 +260,7 @@ Admin
 }
 fn main(){
   let adminstrator = account_creator(String::from("Parsa"),String::from("betoche@gmail.com"),00,true);
-  
+  let black = Color(0,0,0);
+  let white = color(255,255,255);
   println!("admin name : {}", adminstrator.name);
 }
