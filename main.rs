@@ -244,12 +244,21 @@ fn main(){
 
 struct Admin {
   name : String,
+  email : String,
   age : i32,
+  alive : bool,
+}
+fn account_creator(Name : String , gmail : String , Age : i32, Living : bool) -> Admin{
+  let Admin = Admin{
+    name : Name,
+    email : gmail,
+    age : Age,
+    alive : Living,
+};
+Admin
 }
 fn main(){
-  let adminstrator = Admin{
-      name : String::from("Parsa"),
-      age : 00,
-  };
+  let adminstrator = account_creator(String::from("Parsa"),String::from("betoche@gmail.com"),00,true);
+  
   println!("admin name : {}", adminstrator.name);
 }
