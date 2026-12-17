@@ -452,3 +452,14 @@ let y = &x // == 12, but it is a reference, and x is still the value's owner
 let message : String = String::from("hello World!");
 let sliceMessage : String = &message[0..n];
 ```
+
+
+# Struct
+a Custom Data Type can save a lot of data with different types
+
+```
+struct usr{
+    username : String,
+    age : i32,
+}
+```
