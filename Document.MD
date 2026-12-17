@@ -455,11 +455,13 @@ let sliceMessage : String = &message[0..n];
 
 
 # Struct
-a Custom Data Type can save a lot of data with different types
+a Custom Data Type can save a lot of data with different 
+- *are similar to tuples*
 
 ```
 struct usr{
     username : String,
     age : i32,
+    alive : bool,
 }
 ```
