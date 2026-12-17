@@ -468,7 +468,26 @@ println!("{}", user1.username);
 println!("{}", user1.age);
 println!("{}", user1.alive);
 ```
-
+Type of Struct : 
+- Named-Field Struct
+    - Field have name.
+    ```
+    struct User {
+    name: String,
+    age: u32,
+    }
+    ```
+- Tuple Struct
+    - Like list or tuple field have index and 
+    no name!
+    ```
+    struct Point(i32, i32, i32);
+    ```
+- Unit Struct
+    - No Field!
+    ```
+    struct Marker;
+    ```
 # instance 
 For using a struct , must create a instance
 
