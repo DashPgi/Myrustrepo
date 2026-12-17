@@ -457,7 +457,7 @@ let sliceMessage : String = &message[0..n];
 # Struct
 a Custom Data Type can save a lot of data with different 
 - *are similar to tuples*
-**Field Access** : for Field Access must use `.`
+**Field Access** : for Field Access must use `.` (*Like Tuples*)
 ```
 struct usr{
     username : String,

@@ -1,13 +1,11 @@
-struct admin{
+struct Admin {
     name : String,
     age : i32,
 }
 fn main(){
-    let adminame = admin
-    struct usr{
-        name : String,
-        age : i32,
+    let adminstrator = Admin{
+        name : String::from("Parsa"),
+        age = 00,
     }
-    println!("{usr}");
-    println!("{admin}");
+    println!("admin name : {}", adminstrator.name)
 }
