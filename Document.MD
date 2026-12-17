@@ -457,11 +457,34 @@ let sliceMessage : String = &message[0..n];
 # Struct
 a Custom Data Type can save a lot of data with different 
 - *are similar to tuples*
-
+**Field Access** : for Field Access must use `.`
 ```
 struct usr{
     username : String,
     age : i32,
     alive : bool,
+}
+println!("{}", user1.username);
+println!("{}", user1.age);
+println!("{}", user1.alive);
+```
+
+# instance 
+For using a struct , must create a instance
+
+```
+struct User {
+    username: String,
+    age: u32,
+    active: bool,
+}
+
+fn main() {
+    // instance 
+    let user1 = User {
+        username: String::from("Parsa"),
+        age: 21,
+        active: true,
+    };
 }
 ```
