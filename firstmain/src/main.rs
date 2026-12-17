@@ -5,7 +5,7 @@ struct Admin {
 fn main(){
     let adminstrator = Admin{
         name : String::from("Parsa"),
-        age = 00,
-    }
-    println!("admin name : {}", adminstrator.name)
+        age : 00,
+    };
+    println!("admin name : {}", adminstrator.name);
 }
