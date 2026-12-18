@@ -242,7 +242,7 @@ fn main(){
 
 // Struct and instance
 struct Color(i32,i32,i32);
-struct marker;
+struct Guest;
 struct Admin {
   name : String,
   email : String,
