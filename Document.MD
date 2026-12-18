@@ -527,5 +527,32 @@ It is used for defining behaviors (*methods*), *associated functions*, and *impl
     * It is a function that belongs to a data type, **without need to instance**
     * all functions defined within an `impl` block 
     ```
+    impl{
+                fn new(width : i32,height : i32) -> rectangle{
+        rectangle{
+            width,
+            height,
+        }
+    }
+    }
+    let rect = rectangel::new(20,30);
+    ```
+* Trait
+    * is a collection or rules of behaviors (methods) that defines what capabilities a type must possess
+    ```
+    // like abstract in oop
+    trait Shape {
+    fn area(&self) -> u32;
+    }
+    impl Shape for Rectangle {
+    fn area(&self) -> u32 {
+        self.width * self.height
+    }
+    }
 
+    impl Shape for Circle {
+        fn area(&self) -> u32 {
+            3 * self.radius * self.radius
+        }
+    }
     ```
