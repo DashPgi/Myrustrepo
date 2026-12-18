@@ -17,3 +17,6 @@ fn main(){
 
     println!("area : {area}");
 }
+impl Rectangle {
+    
+}
