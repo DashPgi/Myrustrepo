@@ -3,6 +3,12 @@ struct rectangle{
     height : i32,
 }
 impl rectangle {
+    fn new(width : i32,height : i32) -> rectangle{
+        rectangle{
+            width,
+            height,
+        }
+    }
     fn area(&self) -> i32{
         self.width * self.height
     }
@@ -19,12 +25,16 @@ impl rectangle {
 //     Rectangle.width * Rectangle.height
 // }
 fn main(){
-    let rect = rectangle{
+    // for Associated-function
+    let afrect = rectangle::new(10, 20);
+
+   // for methods
+    let mrect = rectangle{
         width : 2,
         height : 3,
     };
     // let area = area(rect);
-    let area = rect.area();
-    let prim = rect.area()
+    let area = mrect.area();
+    let prim = mrect.area();
     println!("masahat : {area} and mohit ; {prim}");
 }

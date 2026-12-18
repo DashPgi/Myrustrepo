@@ -509,4 +509,23 @@ fn main() {
 ```
 
 # Implementation Block
+It is used for defining behaviors (*methods*), *associated functions*, and *implementing traits* for a data type **(Struct's)**
 
+* Methods
+    * It is a function that requires an instance of a data type and typically accesses that instance using `self`, `&self`, or `&mut self`.
+    ```
+    impl rectangle {
+    fn area(&self) -> i32{
+        self.width * self.height
+    }
+    fn prime(&self) -> i32 {
+        self.width * self.height
+    }
+    }
+    ```
+* Associated-functions
+    * It is a function that belongs to a data type, **without need to instance**
+    * all functions defined within an `impl` block 
+    ```
+
+    ```
