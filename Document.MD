@@ -511,6 +511,13 @@ fn main() {
 # Implementation Block
 It is used for defining behaviors (*methods*), *associated functions*, and *implementing traits* for a data type **(Struct's)**
 
+```
+impl structname/Self{
+    fn methods(&self){}
+    fn AF(){}
+    trait name{}
+} 
+```
 * Methods
     * It is a function that requires an instance of a data type and typically accesses that instance using `self`, `&self`, or `&mut self`.
     ```
@@ -573,4 +580,16 @@ A constructor is a programming concept used to create an instance of a data stru
     }
     }
     let rect = rectangel::new(20,30);
+```
+
+# Method cascading
+Method Cascading (commonly known as Method Chaining in Rust) is a programming technique in which multiple methods are called sequentially on an object or value
+
+```
+let result = " hello world "
+    .trim()
+    .to_uppercase()
+    .replace("WORLD", "RUST");
+
+println!("{}", result);
 ```
