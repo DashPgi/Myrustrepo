@@ -528,7 +528,8 @@ It is used for defining behaviors (*methods*), *associated functions*, and *impl
     * all functions defined within an `impl` block 
     ```
     impl{
-                fn new(width : i32,height : i32) -> rectangle{
+        fn new(width : i32,height : i32) -> rectangle // also it is a constructor
+        {
         rectangle{
             width,
             height,
@@ -556,3 +557,20 @@ It is used for defining behaviors (*methods*), *associated functions*, and *impl
         }
     }
     ```
+
+# Constructor
+**Let's return to** `OOP` :
+A constructor is a programming concept used to create an instance of a data structure and initialize its fields with specific values
+
+```
+    impl{
+        fn new(width : i32,height : i32) -> rectangle // also it is a constructor
+        {
+        rectangle{
+            width,
+            height,
+        }
+    }
+    }
+    let rect = rectangel::new(20,30);
+```
