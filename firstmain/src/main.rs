@@ -1,17 +1,23 @@
-struct square {
-    width : i32 ,
-}
 
-impl square {
-    fn new(width : i32) -> i32{
-        square{
-            width,
-        };
-        width
-    }
+enum Genre {
+    History,
+    Fantasy,
+    Funny,
+    Biography,
+    Love,
+    Horror,
 }
-fn main(){
-    let moraba = square::new(20);
-    let area = moraba*moraba;
-    println!("area : {area}");
+struct Book {
+    Name : String,
+    Price : i32,
+    genre : Genre,
+}
+fn main() {
+    let Mybook = Book{
+        Name : String::from("2 Gharn Sokoot"),
+        genre : Genre::History,
+        Price : 500,
+    };
+
+    println!(Mybook.genre);
 }
