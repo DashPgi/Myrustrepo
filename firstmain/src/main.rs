@@ -19,5 +19,5 @@ fn main() {
         Price : 500,
     };
 
-    println!(Mybook.genre);
+    println!("{}",Mybook.genre);
 }
