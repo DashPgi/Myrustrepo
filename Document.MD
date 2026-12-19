@@ -593,3 +593,35 @@ let result = " hello world "
 
 println!("{}", result);
 ```
+
+# Enum 
+An Enum (Enumeration) **is a custom data type** that allows you to define a type with a fixed set of possible variant
+```
+enum Genre {
+    History,
+    Fantasy,
+    Funny,
+    Biography,
+    Love,
+    Horror,
+    // also can subtype
+    Other(String);
+}
+struct Book {
+    Name : String,
+    Price : i32,
+    genre : Genre,
+}
+fn main() {
+    let Mybook = Book{
+        Name : String::From("2 Gharn Sokoot"),
+        genre : Genre::History,
+        Price : 500,
+    };    
+    let Mybook2 = Book{
+        Name : String::From("2 Gharn Sokoot"),
+        genre : Genre::History(String::from("Jenaii")),
+        Price : 200,
+    };
+}
+```

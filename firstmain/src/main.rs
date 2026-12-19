@@ -18,6 +18,4 @@ fn main() {
         genre : Genre::History,
         Price : 500,
     };
-
-    println!("{}",Mybook.genre);
 }
