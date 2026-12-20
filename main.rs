@@ -145,7 +145,7 @@ fn main(){
 /* 
 ------------ Controlflow 
 */
-
+// If Expression
 fn main(){
   let y = 10;
   if y > 10 {
@@ -184,6 +184,21 @@ fn main(){
 
 }
 
+// Match 
+fn main(){
+  let x : i32 = 5;
+
+  match x {
+      1 => println!("Monday"),
+      2 => println!("Tuesday"),
+      3 => println!("Wednesday"),
+      4 => println!("Thursday"),
+      5 => println!("Friday"),
+      6 => println!("Saturday"),
+      7 => println!("Sonday"),
+      _ => println!("Invalid Day number"),
+  }
+}
 /*
 -------- loopslabels
 */
@@ -328,4 +343,21 @@ fn main() {
       genre : Genre::History,
       Price : 500,
   };
+}
+
+// Match + Enum 
+enum Coin {
+  Penny,
+  Nickel,
+  Dime,
+  Quarter,
+}
+
+fn value_in_cents(coin: Coin) -> u8 {
+  match coin {
+      Coin::Penny => 1,
+      Coin::Nickel => 5,
+      Coin::Dime => 10,
+      Coin::Quarter => 25,
+  }
 }
