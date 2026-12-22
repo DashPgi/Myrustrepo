@@ -670,6 +670,24 @@ Types of :
 
 ## Vector
 **Vector allows you to store a variable number of values next to each other**
+
+### Creating a New Vector
+```
+let name : Vec<type> = Vec::new(); // -> Create without the value
+name.push(); // -> adding new value (u must use let myt name)
+// or
+
+let name : Vec<type> = vec![v1,v2,v3] // -> Create with value
+---------------
+let third : &i32 = &name[index] 
+// -> find value with index and reference
+---------------
+let does_not_exist = &v[100]; 
+// If value isn't exist => The program will Stopped (!Panic)
+
+let does_not_exist = v.get(100);
+// If Value isn't Exist => The variable will convert to Option and the program will continue 
+```
 ## String
 **String is a collection of characters**
 ## Hashmap
