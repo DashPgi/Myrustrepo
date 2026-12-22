@@ -692,7 +692,19 @@ let does_not_exist = v.get(100);
 **String is a collection of characters**
 ### Creating a New String
 ```
+let string = String::new(); // Create without value
+let string2 = String::from("Goodbye World"); // Create with value
+let str = "hello world"; // Type = Str not String !!
+let mut s = str.to_string(); // -> Convert str to String
 
+----------
+s.push_str(":/"); // Adding value 
+
+// Or
+
+let S = format("Hello world {}", ";/");
+----------
+let hello = &S[0..4]; // Find value by index
 ```
 ## Hashmap
 **Hash map allows you to associate a value with a specific key**
