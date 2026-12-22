@@ -690,5 +690,9 @@ let does_not_exist = v.get(100);
 ```
 ## String
 **String is a collection of characters**
+### Creating a New String
+```
+
+```
 ## Hashmap
 **Hash map allows you to associate a value with a specific key**
