@@ -56,7 +56,7 @@ cargo build
 cargo run
 ```
 
-# Variables
+# Variables and Data Types
 ```rust
 let name: Type = value;
 ```
@@ -162,6 +162,7 @@ Mutability | Shadowing
 -- | --
 Can change var_value | Can change var_value
 Can't change var_type | Can change var_type
+
 
 # I/O
 Input and output in Rust:
@@ -639,3 +640,37 @@ fn main() {
     };
 }
 ```
+
+# Option
+We use `Option` when a variable might or might not have a value
+
+- `Some`
+    - *When a value exists, we use Some*
+    ```
+    let age: Option<type> = Some(value);
+    ```
+- `None`
+    - *When no value exists, we use None*
+    ```
+    let age: Option<type> = none;
+    ```
+Option is a **optional data type** btw
+
+(need to train)
+
+# Common Collection
+Common Collections are data structures used to store and manage multiple values. **_Unlike arrays and tuples_**, **some collections can dynamically grow or shrink in size during program execution**
+Types of : 
+- Vector
+    - Collection of Value's Variable
+- String
+    - Collection of characters
+- Hashmap
+    - Collection of Values with key
+
+## Vector
+**Vector allows you to store a variable number of values next to each other**
+## String
+**String is a collection of characters**
+## Hashmap
+**Hash map allows you to associate a value with a specific key**
