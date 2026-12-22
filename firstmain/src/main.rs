@@ -5,8 +5,12 @@ fn main() {
     v.push(7);
 
     let third : &i32 = &v2[2];
-    let tenth : &i32 = v2.get(9);
+    let tenth = v2.get(9);
     println!("{:?}", v);
     println!("{}", third);
-    
+    // Iterating Over the Values in a Vector
+
+    for i in &mut v2 {
+        println!("{}",i);
+    }
 }
