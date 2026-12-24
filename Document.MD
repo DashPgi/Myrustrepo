@@ -710,7 +710,7 @@ let hello = &S[0..4]; // Find value by index
 **Hash map allows you to associate a value with a specific key**
 ### Creating a New Hashmap
 ```
-use std::collections::HashMap;
+use std::collections::HashMap; // Use hash's library 
 
 let mut score = HashMap::new(); // Create without value
 score.insert(Value,Key); // Adding value with key
