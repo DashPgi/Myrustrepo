@@ -133,20 +133,19 @@ In Rust, variables are **immutable** by default.
 let a = 5;
 // a = 10; // error: cannot assign twice to immutable variable
 
-let a = 5
-a = 10
+let b = 5;
+// b = 10; // error: `b` is immutable
 
 // instead
 
-let mut a = 5
-a = 10
+let mut c = 5;
+c = 10;
 ```
 
 ## Constants
 ```rust
 const MAX_POINTS: u32 = 100_000;
-```
-const name : type = value
+// const NAME: Type = value;
 ```
 *You cannot assign a value to a const without specifying its type.*
 
@@ -167,10 +166,14 @@ Can't change var_type | Can change var_type
 # I/O
 Input and output in Rust:
 ```
-    let mut name : String = String.new()
+    use std::io;
+
+    let mut input: String = String::new();
     // Because we don't know the value
 
-    std :: io :: stdin().read_line(&mut input)
+    std::io::stdin()
+        .read_line(&mut input)
+        .expect("Failed to read line");
     println!("You entered: {input}");
 ```
 
@@ -298,13 +301,13 @@ else {
 or
 ```
 let flag = true;
-let number = if flag {statement} else {statement}
+let number = if flag {statement} else {statement};
 ```
 ### Match
-ust has an extremely powerful control flow construct called match that allows you to compare a value against a series of patterns and then execute code based on which pattern matches (*Like `Switch` In another PL*)
+Rust has an extremely powerful control flow construct called match that allows you to compare a value against a series of patterns and then execute code based on which pattern matches (*Like `Switch` In another PL*)
 
 ```
-let var ;
+let var = value;
 match var {
     condition1 => {statement}
     condition2 => {statement}
@@ -345,30 +348,37 @@ while cond {
 - Iterator
 ```
 // limit with a specific number
-for i in 1..5{
-    // 1..=5
-     println!("{i}");
-}
-```
-```
-// use the index of an array
-let number = [1,2,3,4,5];
-for i in number{
-     println!("{i}");
+for i in 1..5 {
+    // 1 to 4, use 1..=5 to include 5
+    println!("{i}");
 }
 ```
 ```
 // use the value of an array
-for i in number.iter(){
-     println!("{i}");
+let number = [1,2,3,4,5];
+for i in number {
+    println!("{i}");
 }
 ```
 ```
-// change the value of an array
-for i in number.iter_mut(){
-    number += 5;
+// use a reference to each value
+for i in number.iter() {
+    println!("{i}");
 }
-println!("{}",number)
+```
+```
+// use the index of an array
+for i in 0..number.len() {
+    println!("{i}: {}", number[i]);
+}
+```
+```
+// change the values of an array
+let mut number = [1,2,3,4,5];
+for i in number.iter_mut() {
+    *i += 5;
+}
+println!("{:?}", number);
 ```
 
 # Compound variables
@@ -376,7 +386,7 @@ println!("{}",number)
 - Repeatable
 - Same types
 ```
-    let MyArray : [type;length] = [value];
+    let my_array: [type; length] = [v1, v2, v3];
 ```
 
 ### Tuple
@@ -384,7 +394,7 @@ println!("{}",number)
 ```
 let tup : (type,type,type) = (value,value,value);
 
-let (x,y,z) = type
+let (x, y, z) = tup;
 ```
 
 ***Destructuring** = unpacking its elements into separate variables.*
@@ -398,10 +408,16 @@ let (x,y,z) = type
 ### Owner and variables
 ```
 let x = 2;
-let y = x;
+let y = x; // i32 is Copy, so the value is copied
 
-println!("{}",x); // invalid
+println!("{}",x); // 2
 println!("{}",y); // 2
+
+let s1 = String::from("test");
+let s2 = s1; // String is not Copy, so ownership moves
+
+// println!("{}",s1); // invalid
+println!("{}",s2); // test
 
 --------------
 
@@ -414,15 +430,17 @@ println!("{}",x); // invalid
 ```
 
 ### Stack and heap
+- **Stack**: fixed-size values such as `i32`, `bool` and `char`. Very fast.
+- **Heap**: data that can grow, such as the contents of a `String` or `Vec`.
 
 ### Owner and functions
 ```
 fn main(){
-    let x : String = string::from("test"); // first owner
+    let x : String = String::from("test"); // first owner
 
-    second(x); // second owner
+    second(x); // ownership moves into `second`
 
-    println!("{}",x); // third owner
+    // println!("{}",x); // invalid: x was moved
 }
 fn second(x : String){
     println!("{}",x);
@@ -436,7 +454,7 @@ fn second(x : String){
 **Sign: `&Variable`**
 ```
 let x = 12; // x is our value owner
-let y = &x // == 12, but it is a reference, and x is still the value's owner
+let y = &x; // == 12, but it is a reference, and x is still the value's owner
 // y is a reference to x
 ```
 
@@ -444,18 +462,16 @@ let y = &x // == 12, but it is a reference, and x is still the value's owner
 **Sign: `*reference`**
 ```
     let mut x : String = String::from("hello");
-    let y =  &x;
-
     let y = &mut x;
 
     *y = String::from("test");
+    println!("{x}"); // test
 ```
 
 ### Mutable references
-- References are mutable.
+- References are **immutable** by default; use `&mut` to change the data.
 - The original must be mutable.
 - Only one active mutable reference.
-- The reference must allow data to be modified.
 - At any given time, you can have either one mutable reference or any number of immutable references.
 
 ### Dangling references
@@ -465,7 +481,7 @@ let y = &x // == 12, but it is a reference, and x is still the value's owner
 
 ```
 let message : String = String::from("hello World!");
-let sliceMessage : String = &message[0..n];
+let slice_message : &str = &message[0..5]; // "hello"
 ```
 
 
@@ -474,11 +490,12 @@ a Custom Data Type can save a lot of data with different
 - *are similar to tuples*
 **Field Access** : for Field Access must use `.` (*Like Tuples*)
 ```
-struct usr{
+struct User {
     username : String,
     age : i32,
     alive : bool,
 }
+// user1 is an instance of User
 println!("{}", user1.username);
 println!("{}", user1.age);
 println!("{}", user1.alive);
@@ -504,7 +521,7 @@ Type of Struct :
     struct Marker;
     ```
 # instance 
-For using a struct , must create a instance
+To use a struct, you must create an instance.
 
 ```
 struct User {
@@ -524,46 +541,47 @@ fn main() {
 ```
 
 # Implementation Block
-It is used for defining behaviors (*methods*), *associated functions*, and *implementing traits* for a data type **(Struct's)**
+It is used for defining behaviors (*methods*), *associated functions*, and *implementing traits* for a data type **(structs and enums)**
 
 ```
-impl structname/Self{
-    fn methods(&self){}
-    fn AF(){}
-    trait name{}
-} 
+impl StructName {
+    fn method(&self) {}
+    fn associated_function() {}
+}
+
+// traits are defined outside, then implemented
+impl TraitName for StructName {}
 ```
 * Methods
     * It is a function that requires an instance of a data type and typically accesses that instance using `self`, `&self`, or `&mut self`.
     ```
-    impl rectangle {
-    fn area(&self) -> i32{
-        self.width * self.height
-    }
-    fn prime(&self) -> i32 {
-        self.width * self.height
-    }
+    impl Rectangle {
+        fn area(&self) -> u32 {
+            self.width * self.height
+        }
+        fn perimeter(&self) -> u32 {
+            2 * (self.width + self.height)
+        }
     }
     ```
 * Associated-functions
     * It is a function that belongs to a data type, **without need to instance**
-    * all functions defined within an `impl` block 
+    * All functions defined within an `impl` block are associated functions. Those without `self` don't need an instance
     ```
-    impl{
-        fn new(width : i32,height : i32) -> rectangle // also it is a constructor
-        {
-        rectangle{
-            width,
-            height,
+    impl Rectangle {
+        fn new(width: u32, height: u32) -> Rectangle { // also it is a constructor
+            Rectangle {
+                width,
+                height,
+            }
         }
     }
-    }
-    let rect = rectangel::new(20,30);
+    let rect = Rectangle::new(20, 30);
     ```
 * Trait
-    * is a collection or rules of behaviors (methods) that defines what capabilities a type must possess
+    * is a collection of rules of behaviors (methods) that defines what capabilities a type must possess
     ```
-    // like abstract in oop
+    // like an interface in OOP
     trait Shape {
     fn area(&self) -> u32;
     }
@@ -585,16 +603,15 @@ impl structname/Self{
 A constructor is a programming concept used to create an instance of a data structure and initialize its fields with specific values
 
 ```
-    impl{
-        fn new(width : i32,height : i32) -> rectangle // also it is a constructor
-        {
-        rectangle{
-            width,
-            height,
+    impl Rectangle {
+        fn new(width: u32, height: u32) -> Rectangle { // also it is a constructor
+            Rectangle {
+                width,
+                height,
+            }
         }
     }
-    }
-    let rect = rectangel::new(20,30);
+    let rect = Rectangle::new(20, 30);
 ```
 
 # Method cascading
@@ -620,23 +637,23 @@ enum Genre {
     Love,
     Horror,
     // also can subtype
-    Other(String);
+    Other(String),
 }
 struct Book {
-    Name : String,
-    Price : i32,
+    name : String,
+    price : i32,
     genre : Genre,
 }
 fn main() {
-    let Mybook = Book{
-        Name : String::From("2 Gharn Sokoot"),
+    let my_book = Book {
+        name : String::from("2 Gharn Sokoot"),
         genre : Genre::History,
-        Price : 500,
-    };    
-    let Mybook2 = Book{
-        Name : String::From("2 Gharn Sokoot"),
-        genre : Genre::History(String::from("Jenaii")),
-        Price : 200,
+        price : 500,
+    };
+    let my_book2 = Book {
+        name : String::from("2 Gharn Sokoot"),
+        genre : Genre::Other(String::from("Jenaii")),
+        price : 200,
     };
 }
 ```
@@ -652,7 +669,7 @@ We use `Option` when a variable might or might not have a value
 - `None`
     - *When no value exists, we use None*
     ```
-    let age: Option<type> = none;
+    let age: Option<type> = None;
     ```
 Option is a **optional data type** btw
 
@@ -673,20 +690,20 @@ Types of :
 
 ### Creating a New Vector
 ```
-let name : Vec<type> = Vec::new(); // -> Create without the value
-name.push(); // -> adding new value (u must use let myt name)
+let mut name : Vec<type> = Vec::new(); // -> Create without the value
+name.push(value); // -> adding new value (the vector must be mut)
 // or
 
-let name : Vec<type> = vec![v1,v2,v3] // -> Create with value
+let name : Vec<type> = vec![v1,v2,v3]; // -> Create with value
 ---------------
-let third : &i32 = &name[index] 
+let third : &type = &name[2];
 // -> find value with index and reference
 ---------------
-let does_not_exist = &v[100]; 
-// If value isn't exist => The program will Stopped (!Panic)
+let does_not_exist = &name[100];
+// If the value doesn't exist => the program will stop (panic!)
 
-let does_not_exist = v.get(100);
-// If Value isn't Exist => The variable will convert to Option and the program will continue 
+let does_not_exist = name.get(100);
+// get returns an Option: None if the value doesn't exist, and the program continues
 ```
 ## String
 **String is a collection of characters**
@@ -702,9 +719,10 @@ s.push_str(":/"); // Adding value
 
 // Or
 
-let S = format("Hello world {}", ";/");
+let s2 = format!("Hello world {}", ";/");
 ----------
-let hello = &S[0..4]; // Find value by index
+let hello = &s2[0..5]; // Slice by byte index
+// panics if the index is inside a multi-byte character (e.g. Persian text)
 ```
 ## Hashmap
 **Hash map allows you to associate a value with a specific key**
@@ -713,7 +731,7 @@ let hello = &S[0..4]; // Find value by index
 use std::collections::HashMap; // Use hash's library 
 
 let mut score = HashMap::new(); // Create without value
-score.insert(Value,Key); // Adding value with key
+score.insert(key, value); // Adding value with key
 
 
 // Create with value
